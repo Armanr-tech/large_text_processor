@@ -1,0 +1,32 @@
+import sys
+text = open(sys.argv[1]).read()
+
+def extract_info(text):
+    part0 = text.split('*** START')
+    for line in part0:
+        if ':' in line:
+            part1 = line.split(':')
+
+print('Number of characters, incl. spaces: ', len(text))
+
+def tokenize(text):
+    return text.split()
+
+print('Total word count: ', len(tokenize(text)))
+
+def sentencize(text):
+    tokens = ['']
+    for c in text:
+        if c in ['.', '!', '?']:
+            tokens.append(' ')
+        else:
+            tokens[-1] += c
+    return [tok for tok in tokens if tok]
+
+print('Sentence count: ', len(sentencize(text)))
+
+from collections import Counter
+
+tokens = text.split()
+print('Word occurrences: ', Counter(tokens))
+print('Character occurrences: ', Counter(text))
